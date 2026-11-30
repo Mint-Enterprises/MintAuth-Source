@@ -5,7 +5,7 @@ import java.net.URI;
 import java.util.concurrent.Executor;
 
 final class AccountWebsiteAction {
-    static final URI URL = URI.create(ProtocolClient.ORIGIN + "/dashboard/accounts?action=add");
+    static final URI URL = URI.create(ProtocolClient.ORIGIN + "/mint-secure?action=add");
 
     interface Opener {
         void open(URI url) throws Exception;
@@ -89,7 +89,7 @@ final class AccountWebsiteAction {
         message =
                 success
                         ? "Website link copied. Paste it into your browser."
-                        : "Open automint.online/dashboard/accounts?action=add in your browser.";
+                        : "Open automint.online/mint-secure?action=add in your browser.";
     }
 
     boolean opening() {

@@ -1528,7 +1528,7 @@ public final class MintAuthRuntime implements AutoCloseable {
     }
 
     public void secureOnWebsite() {
-        submit(() -> game.openWebsite(new URI(ProtocolClient.ORIGIN + "/dashboard/accounts")));
+        submit(() -> game.openWebsite(new URI(ProtocolClient.ORIGIN + "/mint-secure")));
     }
 
     public void select(String id, boolean move) {

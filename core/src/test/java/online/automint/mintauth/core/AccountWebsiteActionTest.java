@@ -13,6 +13,15 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class AccountWebsiteActionTest {
     @Test
+    public void nativeBrowserAllowsOnlyTheExpectedMintSecureDestinations() {
+        assertTrue(NativeStores.isWebsiteUrlAllowed(AccountWebsiteAction.URL.toString()));
+        assertTrue(NativeStores.isWebsiteUrlAllowed("https://automint.online/mint-secure"));
+        assertFalse(NativeStores.isWebsiteUrlAllowed("https://automint.online/mint-secure?action=add&next=/"));
+        assertFalse(NativeStores.isWebsiteUrlAllowed("https://automint.online/mint-secure/private"));
+        assertFalse(NativeStores.isWebsiteUrlAllowed("https://automint.online.example/mint-secure"));
+    }
+
+    @Test
     public void browserDispatchIsAsynchronousAndUsesOnlyTheFixedPublicLink() {
         Queue<Runnable> pending = new ArrayDeque<>();
         AtomicReference<URI> opened = new AtomicReference<>();
@@ -24,7 +33,7 @@ public class AccountWebsiteActionTest {
         assertEquals(1, pending.size());
         pending.remove().run();
         assertEquals(
-                "https://automint.online/dashboard/accounts?action=add", opened.get().toString());
+                "https://automint.online/mint-secure?action=add", opened.get().toString());
         assertNull(opened.get().getUserInfo());
         assertNull(opened.get().getFragment());
         assertFalse(action.opening());
@@ -48,7 +57,7 @@ public class AccountWebsiteActionTest {
         action.copied(true);
         assertTrue(action.message().contains("copied"));
         action.copied(false);
-        assertTrue(action.message().contains("automint.online/dashboard/accounts?action=add"));
+        assertTrue(action.message().contains("automint.online/mint-secure?action=add"));
     }
 
     @Test

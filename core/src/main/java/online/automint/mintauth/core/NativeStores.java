@@ -43,10 +43,14 @@ public final class NativeStores {
                 String uri, Pointer context, PointerByReference error);
     }
 
+    static boolean isWebsiteUrlAllowed(String url) {
+        return url != null
+                && url.matches(
+                        "https://automint\\.online/(?:mintauth/link(?:#code=[A-HJ-NP-Z2-9]{8})?|mint-secure(?:\\?action=add)?|download/mintauth)");
+    }
+
     public static void openWebsite(String url) throws Exception {
-        if (url == null
-                || !url.matches(
-                        "https://automint\\.online/(?:mintauth/link(?:#code=[A-HJ-NP-Z2-9]{8})?|dashboard/accounts\\?action=add|download/mintauth)"))
+        if (!isWebsiteUrlAllowed(url))
             throw new IOException("WEBSITE_URL_INVALID");
         if (!NativeRuntime.owns(NativeStores.class)) {
             NativeRuntime.openWebsite(url);
