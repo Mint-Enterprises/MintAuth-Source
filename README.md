@@ -22,7 +22,7 @@ A Minecraft Java mod for AutoMint accounts and SSID login.
 2. Open **MintAuth** in Minecraft, then choose **Link AutoMint** or **Use an SSID**.
 3. Choose an account and play. Leave your current world or server before switching accounts.
 
-Official downloads and website-connected features require **SUPPORT+**. Manual SSID login works without linking AutoMint.
+Official downloads and website-connected features require an eligible AutoMint account. Manual SSID login works without linking AutoMint.
 
 ## Versions
 
